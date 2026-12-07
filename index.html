@@ -387,7 +387,8 @@ function freshForm() {
     zipperHidden: false, zipperVisible: false, sideNote: "",
     pocketHidden: false, pocketVisible: false, pocketJabzoor: false,
     sidePocketHidden: false, sidePocketNormal: false, sidePocketMaribi: false,
-    rightPocket: false, rightPocketSide: "", pocketShape: "", penPocket: false, pocketDropVal: "", pocketNote: "",
+    rightPocket: false, rightPocketSide: "",
+    pocketShape: "", penPocket: false, pocketDropVal: "", pocketNote: "",
     collarBand: "", collarBandNote1: "", collarBandNote2: "",
     collarFlap: "", collarFlapNote1: "", collarFlapNote2: "",
     collarBottom: -1,
@@ -395,7 +396,7 @@ function freshForm() {
     cuffType: "",
     snapCatalogChk: false, snapCatalogNum: "",
     snapNumChk: false, snapNum: "",
-    btn1: false, btn2: false, tarkeeba1: false,
+    buttonsChk: false, tarkeeba1: false,
     generalNote: ""
   };
 }
@@ -821,12 +822,10 @@ function renderTailorSheet() {
       <div class="col-sec">
         <div class="side-line" data-toggle="zipperHidden">${chk(f.zipperHidden)}<span style="flex:1;text-align:center">سحاب مخفي</span></div>
         <div class="side-line" data-toggle="zipperVisible">${chk(f.zipperVisible)}<span style="flex:1;text-align:center">سحاب باين</span></div>
-        <div style="display:grid;grid-template-columns:64% 36%;border-bottom:1px solid var(--bdr)">
-          <div style="border-left:1px solid var(--bdr);display:flex;align-items:center"><input class="cell-inp" data-f="sideNote" value="${esc(f.sideNote)}"></div>
-          <div class="side-svg" style="display:flex;justify-content:center;align-items:center;padding:2px">${svgSidePocket()}</div>
-        </div>
 
-        <div class="side-line" data-toggle="rightPocket">${chk(f.rightPocket)}<span style="flex:1;text-align:center">جيب يمين</span></div>
+        <div class="grey-cell" style="padding:2px;border-bottom:1px solid var(--bdr)">ملاحظات الجيوب</div>
+        <div style="border-bottom:1px solid var(--bdr)"><input class="cell-inp" data-f="sideNote" value="${esc(f.sideNote)}"></div>
+
         <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bdr)">
           <div class="opt-row" style="border-left:1px solid var(--bdr);padding:2px 3px" data-rpocket="جيوب">${chk(f.rightPocketSide === "جيوب")}<span class="txt" style="font-size:9.5px">جيوب</span></div>
           <div class="opt-row" style="padding:2px 3px" data-rpocket="جيب يمين">${chk(f.rightPocketSide === "جيب يمين")}<span class="txt" style="font-size:9.5px">جيب يمين</span></div>
@@ -869,10 +868,6 @@ function renderTailorSheet() {
       </div>
 
       <div class="col-sec">
-        <div class="side-line" data-toggle="pocketHidden">${chk(f.pocketHidden)}<span>جيب مخفي</span></div>
-        <div class="side-line" data-toggle="pocketVisible">${chk(f.pocketVisible)}<span>جيب باين</span></div>
-        <div class="side-line" data-toggle="pocketJabzoor">${chk(f.pocketJabzoor)}<span>جيب جبزور</span></div>
-
         <div class="grey-cell" style="padding:3px;border-bottom:1px solid var(--bdr)">نوع الخياطة</div>
         ${["سوبر مان", "دبل جينز", "مبروم"].map(st => `
           <div class="side-line" data-sewing="${st}">${chk(f.sewingType === st)}<span>${st}</span></div>
@@ -887,8 +882,7 @@ function renderTailorSheet() {
           <input class="cell-inp" data-f="snapNum" dir="ltr" value="${esc(f.snapNum)}" placeholder="اكتب الرقم">
         </div>
 
-        <div class="side-line" data-toggle="btn1">${chk(f.btn1)}<span>1 زرار</span></div>
-        <div class="side-line" data-toggle="btn2">${chk(f.btn2)}<span>2 زرار</span></div>
+        <div class="side-line" data-toggle="buttonsChk">${chk(f.buttonsChk)}<span>ازرار</span></div>
         <div class="side-line" style="border-bottom:0" data-toggle="tarkeeba1">${chk(f.tarkeeba1)}<span>1 .تركيبة</span></div>
       </div>
     </div>

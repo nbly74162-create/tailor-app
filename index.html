@@ -28,7 +28,7 @@ body {
   font-family: 'Cairo', system-ui, sans-serif;
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
 }
-main { max-width: 680px; margin: 0 auto; padding: 6px; }
+main { max-width: 720px; margin: 0 auto; padding: 8px; }
 
 .nav-bar {
   display: flex; align-items: center; justify-content: space-between;
@@ -192,7 +192,7 @@ main { max-width: 680px; margin: 0 auto; padding: 6px; }
 
 .mid-grid {
   display: grid;
-  grid-template-columns: 42% 33% 25%;
+  grid-template-columns: 43% 32% 25%;
   border-top: 1px solid var(--bdr);
 }
 .col-sec { border-left: 1px solid var(--bdr); }
@@ -250,7 +250,7 @@ main { max-width: 680px; margin: 0 auto; padding: 6px; }
 
 .cuff-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 .cuff-cell {
   border-left: 1px solid var(--bdr);
@@ -258,10 +258,10 @@ main { max-width: 680px; margin: 0 auto; padding: 6px; }
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 3px 2px;
+  padding: 5px 4px;
   cursor: pointer;
 }
-.cuff-cell:nth-child(3n) { border-left: 0; }
+.cuff-cell:nth-child(2n) { border-left: 0; }
 
 .collar-3 {
   display: grid;
@@ -374,14 +374,15 @@ function freshForm() {
     customerName: "", phone: "", fabricName: "", catalogNum: "",
     dueDate: "2027 /    /    ", paid: "", remaining: "", deliveryNote: "",
     tailorType: "", qty: "",
-    len: "", shoulder: "", handS: "", handK: "",
+    len: "", shoulder: "", hand: "",
     chest: "", waist: "", hp: "", neck: "",
-    cuffS: "", cuffK: "", mufsalS: "", mufsalK: "",
+    cuff: "", mufsal: "",
     doorWidth: "", doorHem: "",
     jabzoorStyle: -1, jabzoorNote: "",
     zipperHidden: false, zipperVisible: false, sideNote: "",
     pocketHidden: false, pocketVisible: false, pocketJabzoor: false,
-    pocketShape: "", penPocket: false, pocketDrop: false, pocketDropVal: "", pocketNote: "",
+    sidePocketHidden: false, sidePocketNormal: false, sidePocketMaribi: false,
+    pocketShape: "", penPocket: false, pocketDropVal: "", pocketNote: "",
     collarBand: "", collarBandNote1: "", collarBandNote2: "",
     collarFlap: "", collarFlapNote1: "", collarFlapNote2: "",
     collarBottom: -1,
@@ -720,42 +721,31 @@ function renderTailorSheet() {
       <tr>
         <td rowspan="2" class="grey-cell">الطول</td>
         <td rowspan="2" class="grey-cell">الكتف</td>
-        <td rowspan="2" colspan="2" class="grey-cell">طول اليد</td>
+        <td rowspan="2" class="grey-cell">طول اليد</td>
         <td colspan="3" class="grey-cell">وسع الصدر</td>
         <td rowspan="2" class="grey-cell">الرقبة</td>
-        <td rowspan="2" colspan="2" class="grey-cell">الكبك</td>
-        <td rowspan="2" colspan="2" class="grey-cell">مفصل</td>
+        <td rowspan="2" class="grey-cell">الكبك</td>
+        <td rowspan="2" class="grey-cell">مفصل</td>
         <td rowspan="2" class="grey-cell">وسع الدور</td>
         <td rowspan="2" class="grey-cell">كفة الدور</td>
       </tr>
       <tr>
-        <td class="grey-cell" style="font-size:9px">صدر</td>
-        <td class="grey-cell" style="font-size:9px">وسط</td>
-        <td class="grey-cell" style="font-size:9px">HP</td>
+        <td class="grey-cell" style="font-size:9.5px">صدر</td>
+        <td class="grey-cell" style="font-size:9.5px">وسط</td>
+        <td class="grey-cell" style="font-size:9.5px">HP</td>
       </tr>
       <tr>
-        <td rowspan="2"><input class="cell-inp" data-f="len" inputmode="decimal" value="${esc(f.len)}"></td>
-        <td rowspan="2"><input class="cell-inp" data-f="shoulder" inputmode="decimal" value="${esc(f.shoulder)}"></td>
-        <td><input class="cell-inp" data-f="handS" inputmode="decimal" value="${esc(f.handS)}"></td>
-        <td class="grey-cell" style="width:16px;font-size:9px">س</td>
-        <td rowspan="2"><input class="cell-inp" data-f="chest" inputmode="decimal" value="${esc(f.chest)}"></td>
-        <td rowspan="2"><input class="cell-inp" data-f="waist" inputmode="decimal" value="${esc(f.waist)}"></td>
-        <td rowspan="2"><input class="cell-inp" data-f="hp" inputmode="decimal" value="${esc(f.hp)}"></td>
-        <td rowspan="2"><input class="cell-inp" data-f="neck" inputmode="decimal" value="${esc(f.neck)}"></td>
-        <td><input class="cell-inp" data-f="cuffS" inputmode="decimal" value="${esc(f.cuffS)}"></td>
-        <td class="grey-cell" style="width:16px;font-size:9px">س</td>
-        <td><input class="cell-inp" data-f="mufsalS" inputmode="decimal" value="${esc(f.mufsalS)}"></td>
-        <td class="grey-cell" style="width:16px;font-size:9px">س</td>
-        <td rowspan="2"><input class="cell-inp" data-f="doorWidth" inputmode="decimal" value="${esc(f.doorWidth)}"></td>
-        <td rowspan="2"><input class="cell-inp" data-f="doorHem" inputmode="decimal" value="${esc(f.doorHem)}"></td>
-      </tr>
-      <tr>
-        <td><input class="cell-inp" data-f="handK" inputmode="decimal" value="${esc(f.handK)}"></td>
-        <td class="grey-cell" style="font-size:9px">ك</td>
-        <td><input class="cell-inp" data-f="cuffK" inputmode="decimal" value="${esc(f.cuffK)}"></td>
-        <td class="grey-cell" style="font-size:9px">ك</td>
-        <td><input class="cell-inp" data-f="mufsalK" inputmode="decimal" value="${esc(f.mufsalK)}"></td>
-        <td class="grey-cell" style="font-size:9px">ك</td>
+        <td><input class="cell-inp" data-f="len" inputmode="decimal" value="${esc(f.len)}"></td>
+        <td><input class="cell-inp" data-f="shoulder" inputmode="decimal" value="${esc(f.shoulder)}"></td>
+        <td><input class="cell-inp" data-f="hand" inputmode="decimal" value="${esc(f.hand)}"></td>
+        <td><input class="cell-inp" data-f="chest" inputmode="decimal" value="${esc(f.chest)}"></td>
+        <td><input class="cell-inp" data-f="waist" inputmode="decimal" value="${esc(f.waist)}"></td>
+        <td><input class="cell-inp" data-f="hp" inputmode="decimal" value="${esc(f.hp)}"></td>
+        <td><input class="cell-inp" data-f="neck" inputmode="decimal" value="${esc(f.neck)}"></td>
+        <td><input class="cell-inp" data-f="cuff" inputmode="decimal" value="${esc(f.cuff)}"></td>
+        <td><input class="cell-inp" data-f="mufsal" inputmode="decimal" value="${esc(f.mufsal)}"></td>
+        <td><input class="cell-inp" data-f="doorWidth" inputmode="decimal" value="${esc(f.doorWidth)}"></td>
+        <td><input class="cell-inp" data-f="doorHem" inputmode="decimal" value="${esc(f.doorHem)}"></td>
       </tr>
     </table>
 
@@ -786,10 +776,16 @@ function renderTailorSheet() {
           `).join("")}
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;border-bottom:1px solid var(--bdr)">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;border-bottom:1px solid var(--bdr)">
           <div class="opt-row" style="border-left:1px solid var(--bdr)" data-toggle="penPocket">${chk(f.penPocket)}<span class="txt">قلم</span></div>
-          <div style="border-left:1px solid var(--bdr)"><input class="cell-inp" data-f="pocketDropVal" value="${esc(f.pocketDropVal)}"></div>
-          <div class="opt-row" data-toggle="pocketDrop"><span class="txt">نزول جيب</span>${chk(f.pocketDrop)}</div>
+          <div style="border-left:1px solid var(--bdr)"><input class="cell-inp" data-f="pocketDropVal" placeholder="سم" value="${esc(f.pocketDropVal)}"></div>
+          <div class="grey-cell" style="display:flex;align-items:center;justify-content:center;font-size:10.5px">نزول جيب</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bdr)">
+          <div class="opt-row" style="border-left:1px solid var(--bdr);padding:3px 2px" data-toggle="sidePocketHidden">${chk(f.sidePocketHidden)}<span class="txt" style="font-size:9.5px">جيب مخفي</span></div>
+          <div class="opt-row" style="border-left:1px solid var(--bdr);padding:3px 2px" data-toggle="sidePocketNormal">${chk(f.sidePocketNormal)}<span class="txt" style="font-size:9.5px">جيب عادي</span></div>
+          <div class="opt-row" style="padding:3px 2px" data-toggle="sidePocketMaribi">${chk(f.sidePocketMaribi)}<span class="txt" style="font-size:9.5px">جيب ماريبي</span></div>
         </div>
 
         <div style="display:grid;grid-template-columns:30% 70%;border-bottom:1px solid var(--bdr)">
@@ -798,7 +794,7 @@ function renderTailorSheet() {
         </div>
 
         <div class="cuff-grid">
-          ${[0, 1, 2].map(r => [0, 1, 2].map(c => {
+          ${[0, 1, 2].map(r => [1, 2].map(c => {
             const idx = r * 3 + c;
             return `<div class="cuff-cell" data-cuff="${idx}">${chk(f.cuffStyle === idx)}${svgCuff(r, c)}</div>`;
           }).join("")).join("")}
@@ -861,11 +857,11 @@ function renderTailorSheet() {
         `).join("")}
 
         <div class="snap-box">
-          <div class="snap-hdr" data-toggle="snapCatalogChk">${chk(f.snapCatalogChk)}<span>رقم كتلوج الكبس</span></div>
+          <div class="snap-hdr" style="justify-content:center"><span>رقم كتلوج الكبس</span></div>
           <input class="cell-inp" data-f="snapCatalogNum" dir="ltr" value="${esc(f.snapCatalogNum)}" placeholder="اكتب الرقم">
         </div>
         <div class="snap-box">
-          <div class="snap-hdr" data-toggle="snapNumChk">${chk(f.snapNumChk)}<span>رقم الكبس</span></div>
+          <div class="snap-hdr" style="justify-content:center"><span>رقم الكبس</span></div>
           <input class="cell-inp" data-f="snapNum" dir="ltr" value="${esc(f.snapNum)}" placeholder="اكتب الرقم">
         </div>
 
@@ -994,7 +990,7 @@ function renderInvoices() {
       </div>
       ${canSeeMoney ? `<div style="font-size:12px;margin-top:4px">المدفوع: <b>${esc(inv.paid || 0)}</b> | المتبقي: <b style="color:var(--err)">${esc(inv.remaining || 0)}</b></div>` : ""}
       <div style="font-size:12px;margin-top:4px">
-        الطول: <b>${esc(inv.len || "-")}</b> | الكتف: <b>${esc(inv.shoulder || "-")}</b> | اليد: <b>${esc(inv.handS || "-")}/${esc(inv.handK || "-")}</b> | الصدر: <b>${esc(inv.chest || "-")}</b> | الرقبة: <b>${esc(inv.neck || "-")}</b>
+        الطول: <b>${esc(inv.len || "-")}</b> | الكتف: <b>${esc(inv.shoulder || "-")}</b> | اليد: <b>${esc(inv.hand || inv.handS || "-")}</b> | الصدر: <b>${esc(inv.chest || "-")}</b> | الرقبة: <b>${esc(inv.neck || "-")}</b>
       </div>
       ${(inv.snapCatalogNum || inv.snapNum) ? `<div style="font-size:12px;margin-top:3px">كتلوج الكبس: <b>${esc(inv.snapCatalogNum || "-")}</b> | رقم الكبس: <b>${esc(inv.snapNum || "-")}</b></div>` : ""}
       ${canAdvance ? `<button class="btn-gold" style="padding:7px;font-size:13px;margin-top:8px" data-adv="${inv.id}" data-to="${nextStage}">إنهاء المرحلة ونقل إلى «${nextStage}»</button>` : ""}

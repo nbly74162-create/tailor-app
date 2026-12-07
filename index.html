@@ -208,9 +208,14 @@ main { max-width: 720px; margin: 0 auto; padding: 8px; }
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 1px;
+  padding: 3px 1px;
   cursor: pointer;
 }
+.jab-item svg { width: 24px; height: 54px; }
+.p-shape svg { width: 28px; height: 34px; }
+.collar-item svg { width: 38px; height: 26px; }
+.cuff-cell svg { width: 34px; height: 22px; }
+.side-svg svg { width: 24px; height: 50px; }
 .jab-item:last-child { border-left: 0; }
 .jab-chk-bar {
   width: 100%;
@@ -382,12 +387,12 @@ function freshForm() {
     zipperHidden: false, zipperVisible: false, sideNote: "",
     pocketHidden: false, pocketVisible: false, pocketJabzoor: false,
     sidePocketHidden: false, sidePocketNormal: false, sidePocketMaribi: false,
-    pocketShape: "", penPocket: false, pocketDropVal: "", pocketNote: "",
+    rightPocket: false, rightPocketSide: "", pocketShape: "", penPocket: false, pocketDropVal: "", pocketNote: "",
     collarBand: "", collarBandNote1: "", collarBandNote2: "",
     collarFlap: "", collarFlapNote1: "", collarFlapNote2: "",
     collarBottom: -1,
     cuffStyle: -1,
-    sewingType: "",
+    cuffType: "",
     snapCatalogChk: false, snapCatalogNum: "",
     snapNumChk: false, snapNum: "",
     btn1: false, btn2: false, tarkeeba1: false,
@@ -762,6 +767,9 @@ function renderTailorSheet() {
         <div class="grey-cell" style="padding:2px;border-bottom:1px solid var(--bdr)">ملاحظة للجبزور</div>
         <div style="border-bottom:1px solid var(--bdr)"><input class="cell-inp" data-f="jabzoorNote" value="${esc(f.jabzoorNote)}"></div>
 
+        <div class="grey-cell" style="padding:2px;border-bottom:1px solid var(--bdr)">ملاحظة جيب</div>
+        <div style="border-bottom:1px solid var(--bdr)"><input class="cell-inp" data-f="pocketNote" value="${esc(f.pocketNote)}"></div>
+
         <div class="pocket-shapes">
           ${[
             ["muraaba", "مربع"],
@@ -771,7 +779,7 @@ function renderTailorSheet() {
           ].map(([k, lbl]) => `
             <div class="p-shape" data-pshape="${k}">
               <div class="p-shape-hdr">${chk(f.pocketShape === k)}<span>${lbl}</span></div>
-              <div style="padding:3px 0">${svgPocket(k)}</div>
+              <div style="padding:2px 0">${svgPocket(k)}</div>
             </div>
           `).join("")}
         </div>
@@ -788,9 +796,18 @@ function renderTailorSheet() {
           <div class="opt-row" style="padding:3px 2px" data-toggle="sidePocketMaribi">${chk(f.sidePocketMaribi)}<span class="txt" style="font-size:9.5px">جيب ماريبي</span></div>
         </div>
 
-        <div style="display:grid;grid-template-columns:30% 70%;border-bottom:1px solid var(--bdr)">
-          <div class="grey-cell" style="padding:3px;border-left:1px solid var(--bdr)">ملاحظة</div>
-          <div><input class="cell-inp" data-f="pocketNote" value="${esc(f.pocketNote)}"></div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--bdr)">
+          ${[
+            ["ك ح د", "كبك حشوه دبل"],
+            ["س", "كبك دبل"],
+            ["ن ك", "كبك قماش"],
+            ["ك ق", "كبك حشوه"]
+          ].map(([shortLbl, fullVal], idx) => `
+            <div class="opt-row" style="${idx % 2 === 0 ? "border-left:1px solid var(--bdr);" : ""}border-bottom:${idx < 2 ? "1px solid var(--bdr)" : "0"};padding:3px 4px" data-cufftype="${fullVal}">
+              ${chk(f.cuffType === fullVal)}
+              <span class="txt" style="font-size:10px" title="${fullVal}">${shortLbl}</span>
+            </div>
+          `).join("")}
         </div>
 
         <div class="cuff-grid">
@@ -804,15 +821,21 @@ function renderTailorSheet() {
       <div class="col-sec">
         <div class="side-line" data-toggle="zipperHidden">${chk(f.zipperHidden)}<span style="flex:1;text-align:center">سحاب مخفي</span></div>
         <div class="side-line" data-toggle="zipperVisible">${chk(f.zipperVisible)}<span style="flex:1;text-align:center">سحاب باين</span></div>
-        <div style="display:grid;grid-template-columns:62% 38%;border-bottom:1px solid var(--bdr)">
+        <div style="display:grid;grid-template-columns:64% 36%;border-bottom:1px solid var(--bdr)">
           <div style="border-left:1px solid var(--bdr);display:flex;align-items:center"><input class="cell-inp" data-f="sideNote" value="${esc(f.sideNote)}"></div>
-          <div style="display:flex;justify-content:center;align-items:center;padding:3px">${svgSidePocket()}</div>
+          <div class="side-svg" style="display:flex;justify-content:center;align-items:center;padding:2px">${svgSidePocket()}</div>
+        </div>
+
+        <div class="side-line" data-toggle="rightPocket">${chk(f.rightPocket)}<span style="flex:1;text-align:center">جيب يمين</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bdr)">
+          <div class="opt-row" style="border-left:1px solid var(--bdr);padding:2px 3px" data-rpocket="جيوب">${chk(f.rightPocketSide === "جيوب")}<span class="txt" style="font-size:9.5px">جيوب</span></div>
+          <div class="opt-row" style="padding:2px 3px" data-rpocket="جيب يمين">${chk(f.rightPocketSide === "جيب يمين")}<span class="txt" style="font-size:9.5px">جيب يمين</span></div>
         </div>
 
         <div class="collar-3">
           ${[["muraaba", "مربع"], ["mudawwar", "مدور"], ["makhfi", "مخفي"]].map(([k, lbl]) => `
             <div class="collar-item" data-cband="${k}">
-              <div style="padding:3px 0">${svgCollarBand(k)}</div>
+              <div style="padding:2px 0">${svgCollarBand(k)}</div>
               <div class="p-shape-hdr" style="border-top:1px solid var(--bdr);border-bottom:0">${chk(f.collarBand === k)}<span>${lbl}</span></div>
             </div>
           `).join("")}
@@ -825,7 +848,7 @@ function renderTailorSheet() {
         <div class="collar-3">
           ${[["aadi", "عادي"], ["faransi", "فرنسي"], ["mudawwar", "مدور"]].map(([k, lbl]) => `
             <div class="collar-item" data-cflap="${k}">
-              <div style="padding:3px 0">${svgCollarFlap(k)}</div>
+              <div style="padding:2px 0">${svgCollarFlap(k)}</div>
               <div class="p-shape-hdr" style="border-top:1px solid var(--bdr);border-bottom:0">${chk(f.collarFlap === k)}<span>${lbl}</span></div>
             </div>
           `).join("")}
@@ -849,7 +872,6 @@ function renderTailorSheet() {
         <div class="side-line" data-toggle="pocketHidden">${chk(f.pocketHidden)}<span>جيب مخفي</span></div>
         <div class="side-line" data-toggle="pocketVisible">${chk(f.pocketVisible)}<span>جيب باين</span></div>
         <div class="side-line" data-toggle="pocketJabzoor">${chk(f.pocketJabzoor)}<span>جيب جبزور</span></div>
-        <div class="grey-cell" style="padding:5px 2px;border-bottom:1px solid var(--bdr)">ملاحظة: جيب</div>
 
         <div class="grey-cell" style="padding:3px;border-bottom:1px solid var(--bdr)">نوع الخياطة</div>
         ${["سوبر مان", "دبل جينز", "مبروم"].map(st => `
@@ -927,6 +949,14 @@ function bindTailorSheet() {
   document.querySelectorAll("[data-cuff]").forEach(el => el.onclick = () => {
     const idx = Number(el.dataset.cuff);
     S.form.cuffStyle = S.form.cuffStyle === idx ? -1 : idx;
+    go();
+  });
+  document.querySelectorAll("[data-cufftype]").forEach(el => el.onclick = () => {
+    S.form.cuffType = S.form.cuffType === el.dataset.cufftype ? "" : el.dataset.cufftype;
+    go();
+  });
+  document.querySelectorAll("[data-rpocket]").forEach(el => el.onclick = () => {
+    S.form.rightPocketSide = S.form.rightPocketSide === el.dataset.rpocket ? "" : el.dataset.rpocket;
     go();
   });
   document.querySelectorAll("[data-sewing]").forEach(el => el.onclick = () => {
